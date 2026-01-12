@@ -1,0 +1,5 @@
+# MatrixHack Automated Agent Requirements
+# Python 3.8+
+
+# Core dependencies - minimal for high performance
+typing-extensions>=4.0.0; python_version < '3.10'
