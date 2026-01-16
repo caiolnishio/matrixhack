@@ -4,7 +4,7 @@ Sistema de execução de tarefas com alta performance
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, List
 from enum import Enum
 import asyncio
 import logging
@@ -129,7 +129,7 @@ class TaskExecutor:
         async with self.semaphore:
             return await task.run(**kwargs)
     
-    async def execute_batch(self, tasks: list[Task], **kwargs) -> list[Dict[str, Any]]:
+    async def execute_batch(self, tasks: List[Task], **kwargs) -> List[Dict[str, Any]]:
         """
         Executa múltiplas tarefas em paralelo - God Mode Performance
         Otimizado para alta performance com controle de concorrência

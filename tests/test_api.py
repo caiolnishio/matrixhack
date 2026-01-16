@@ -4,6 +4,7 @@ Testes de integração da API
 
 import os
 import pytest
+from unittest.mock import patch
 from httpx import AsyncClient, ASGITransport
 from godmode.api.server import app
 
@@ -34,21 +35,20 @@ async def test_health_endpoint():
 @pytest.mark.asyncio
 async def test_create_product_task():
     """Testa criação de tarefa de produto"""
-    # Define chave de API para teste
-    os.environ["BLING_API_KEY"] = "test_api_key"
-    
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-        product_data = {
-            "nome": "Produto Teste",
-            "codigo": "TEST-001",
-            "preco": 100.00
-        }
-        response = await client.post("/tasks/bling/product", json=product_data)
-        assert response.status_code == 200
-        data = response.json()
-        assert "task_id" in data
-        assert data["status"] == "submitted"
-        assert "Produto Teste" in data["message"]
+    # Mock da variável de ambiente para evitar side effects
+    with patch.dict(os.environ, {"BLING_API_KEY": "test_api_key"}):
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            product_data = {
+                "nome": "Produto Teste",
+                "codigo": "TEST-001",
+                "preco": 100.00
+            }
+            response = await client.post("/tasks/bling/product", json=product_data)
+            assert response.status_code == 200
+            data = response.json()
+            assert "task_id" in data
+            assert data["status"] == "submitted"
+            assert "Produto Teste" in data["message"]
 
 
 @pytest.mark.asyncio
