@@ -23,10 +23,35 @@ export interface Budget {
 }
 
 /**
+ * Bling API response wrapper
+ */
+export interface BlingResponse<T> {
+  data?: T;
+  errors?: any[];
+}
+
+/**
+ * Budget response from Bling API
+ */
+export interface BudgetResponse {
+  id?: string;
+  numero?: string;
+  data?: string;
+  cliente?: {
+    id: string;
+    nome?: string;
+  };
+  itens?: any[];
+  condicaoPagamento?: string;
+  observacoes?: string;
+  total?: number;
+}
+
+/**
  * Bling Client wrapper for budget operations
  */
 export class BlingClient {
-  private client: any;
+  private client: any; // The bling-erp-api library doesn't export types
 
   constructor() {
     this.client = new Bling(CONFIG.bling.accessToken);
@@ -37,7 +62,7 @@ export class BlingClient {
    * @param budget Budget data
    * @returns Created budget response
    */
-  async createBudget(budget: Budget): Promise<any> {
+  async createBudget(budget: Budget): Promise<BlingResponse<BudgetResponse>> {
     try {
       const payload = {
         numero: budget.number,
@@ -67,7 +92,7 @@ export class BlingClient {
    * @param params Optional query parameters
    * @returns List of budgets
    */
-  async listBudgets(params?: any): Promise<any> {
+  async listBudgets(params?: any): Promise<BlingResponse<BudgetResponse[]>> {
     try {
       const response = await this.client.propostasComerciais.get(params);
       return response;
@@ -82,7 +107,7 @@ export class BlingClient {
    * @param id Budget ID
    * @returns Budget details
    */
-  async getBudget(id: string): Promise<any> {
+  async getBudget(id: string): Promise<BlingResponse<BudgetResponse>> {
     try {
       const response = await this.client.propostasComerciais.getById(id);
       return response;
