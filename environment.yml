@@ -1,0 +1,6 @@
+name: open_manus
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
