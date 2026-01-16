@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Any
 import uuid
 import logging
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ..core.executor import TaskExecutor, TaskPriority
 from ..integrations.bling import BlingProductTask, BlingInvoiceTask
@@ -108,7 +108,7 @@ async def health_check():
     """Health check"""
     return {
         "status": "healthy",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "executor": {
             "max_workers": executor.max_workers,
             "active_tasks": len(executor.tasks)
@@ -131,7 +131,7 @@ async def create_product(product: ProductData, background_tasks: BackgroundTasks
     task = BlingProductTask(
         task_id=task_id,
         api_key=api_key,
-        product_data=product.dict(),
+        product_data=product.model_dump(),
         priority=TaskPriority.NORMAL
     )
     
@@ -162,7 +162,7 @@ async def create_invoice(invoice: InvoiceData, background_tasks: BackgroundTasks
     task = BlingInvoiceTask(
         task_id=task_id,
         api_key=api_key,
-        invoice_data=invoice.dict(),
+        invoice_data=invoice.model_dump(),
         priority=TaskPriority.HIGH
     )
     

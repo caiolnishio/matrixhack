@@ -8,7 +8,7 @@ from typing import Any, Dict, Optional
 from enum import Enum
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +48,7 @@ class Task(ABC):
         self.status = TaskStatus.PENDING
         self.result: Optional[Any] = None
         self.error: Optional[str] = None
-        self.created_at = datetime.utcnow()
+        self.created_at = datetime.now(timezone.utc)
         self.started_at: Optional[datetime] = None
         self.completed_at: Optional[datetime] = None
     
@@ -63,7 +63,7 @@ class Task(ABC):
         God Mode: Performance otimizada com async/await
         """
         self.status = TaskStatus.RUNNING
-        self.started_at = datetime.utcnow()
+        self.started_at = datetime.now(timezone.utc)
         
         try:
             # Executa com timeout para evitar travamento
@@ -85,7 +85,7 @@ class Task(ABC):
             logger.error(f"Task {self.task_id} failed: {e}")
         
         finally:
-            self.completed_at = datetime.utcnow()
+            self.completed_at = datetime.now(timezone.utc)
         
         return self.get_result()
     

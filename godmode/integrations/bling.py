@@ -7,7 +7,7 @@ import aiohttp
 import asyncio
 from typing import Dict, List, Optional, Any
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 
 from ..core.executor import Task, TaskPriority
 
@@ -141,7 +141,7 @@ class BlingAPIClient:
             "numero": invoice_data["numero"],
             "tipo": invoice_data.get("tipo", "S"),  # S = Saída
             "serie": invoice_data.get("serie", "1"),
-            "dataEmissao": invoice_data.get("data_emissao", datetime.now().isoformat()),
+            "dataEmissao": invoice_data.get("data_emissao", datetime.now(timezone.utc).isoformat()),
             "cliente": invoice_data["cliente"],
             "itens": invoice_data["itens"],
             "naturezaOperacao": invoice_data.get("natureza_operacao", "Venda de mercadoria"),
